@@ -1064,6 +1064,7 @@ message SelectionMemory {
   int32 customizeProduceCardCount = 203;
   string produceHighScoreId = 800;
   string researchId = 801;
+  bool isEasyMode = 802;
   int64 clearedTime = 900;
   int64 lastUsedTime = 901;
 }

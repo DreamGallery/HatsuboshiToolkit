@@ -1,14 +1,17 @@
 {
-  "game_version": "3.6.0",
+  "game_version": "3.7.1",
+  "version_code": 96,
+  "package_name": "com.bandainamcoent.idolmaster_gakuen",
+  "platform": "Android arm64-v8a",
   "campus_commit": "a7f5b047b47594761c9623117f4f8aa159ba38c6",
-  "dump_sha256": "b8c83f7a7f94e884cee9fbb4dbab72db3f760444c2a2bb2a7570e1c1abd4a317",
-  "platform": "Android arm64",
-  "source": "Google Play APK extracted from authorized emulator",
+  "dump_sha256": "f293c11c360c14d1d132945db53f360a0024b699c7fcad2c6e702aa8820a8506",
+  "metadata_version": 31,
   "il2cpp_dumper": "v6.7.46",
+  "source": "Android APK/XAPK",
   "input_sha256": {
-    "libil2cpp.so": "9d22ab48e416a2dffeee1bfb8fc9f541644b13ce7f28b703aba358b830c47cdc",
-    "global-metadata.dat": "5900e5483709d737e320aa9859c4f6c3939489d50941750c40363592bc0aa5f6",
-    "global-metadata-decrypted.dat": "77f93360324361e5afd86a8c2f3d3c4efb6479bd7d9c8e71eab7ad632de4766a",
-    "dumper/dump.cs": "b8c83f7a7f94e884cee9fbb4dbab72db3f760444c2a2bb2a7570e1c1abd4a317"
+    "package": "b9bfb93180cbab5b0f148f00957f398e90fa00acebd38993df49dd8e246b5e40",
+    "libil2cpp.so": "15cb602dd08690ecab5fcf5aee0923fb6461bed8ccef90b4f2f9dfbbd65f4019",
+    "global-metadata.dat": "b4eb0f00f99b4323a262c764ef00e817102817c2547d9643227a923fd813e050",
+    "global-metadata-decrypted.dat": "ee4647bb9ee69fa6ab808be7565c1b67392743322c25c9989559ade944db9acf"
   }
 }

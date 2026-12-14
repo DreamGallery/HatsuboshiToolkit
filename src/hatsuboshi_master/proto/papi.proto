@@ -155,6 +155,7 @@ service Invitation {
 }
 service Item {
   rpc Sell(ItemSellRequest) returns (ItemSellResponse);
+  rpc ConvertAuto(ItemConvertAutoRequest) returns (ItemConvertAutoResponse);
   rpc ExchangeIdolCardPiece(ItemExchangeIdolCardPieceRequest) returns (ItemExchangeIdolCardPieceResponse);
   rpc UseActionPointRecovery(ItemUseActionPointRecoveryRequest) returns (ItemUseActionPointRecoveryResponse);
 }
@@ -492,6 +493,7 @@ service Tower {
 }
 service Trail {
   rpc Top(TrailTopRequest) returns (TrailTopResponse);
+  rpc ListNotification(Empty) returns (TrailListNotificationResponse);
 }
 service Tutorial {
   rpc UnlockFeature(TutorialUnlockFeatureRequest) returns (TutorialUnlockFeatureResponse);
@@ -919,6 +921,7 @@ message CostumeSetResponse {
 message DefaultGashaProbability {
   GashaProbability probability = 1;
   GashaProbability fixProbability = 2;
+  GashaProbability guaranteedProbability = 3;
 }
 message DonationRequest {
   string publicUserId = 1;
@@ -1889,6 +1892,17 @@ message InviteUser {
   int32 thresholdProducerLevel = 3;
   bool isReceivedAll = 4;
 }
+message ItemConvertAutoRequest {
+  repeated string itemIds = 1;
+}
+message ItemConvertAutoResponse {
+  repeated ItemConvertAutoResponse.Conversion conversions = 1;
+  papicommon.Response commonResponse = 9999;
+  message Conversion {
+    pcommon.Reward beforeReward = 1;
+    repeated pcommon.RewardResult afterRewardResults = 2;
+  }
+}
 message ItemExchangeIdolCardPieceRequest {
 }
 message ItemExchangeIdolCardPieceResponse {
@@ -2423,6 +2437,8 @@ message PreferenceUpdateRequest {
   bool produceDisableForceLiveCommon = 2;
   bool produceNextIdolAuditionProEasyMode = 3;
   bool produceDisableSupportCardEventProduceCardUpgrade = 4;
+  bool produceHatsuboshiIdolFestivalEasyMode = 5;
+  bool producerRankingEndTimeDisplayDisable = 6;
   repeated penum.PreferenceType preferenceTypes = 999;
 }
 message PreferenceUpdateResponse {
@@ -4114,6 +4130,7 @@ message SelectionMemoryListResponse {
     repeated pcommon.SelectionProduceCustomizeItem produceCustomizeItems = 52;
     string produceHighScoreId = 100;
     string researchId = 101;
+    bool isEasyMode = 102;
     int64 clearedTime = 200;
     int64 lastUsedTime = 201;
   }
@@ -5026,6 +5043,17 @@ message TowerUpdateMemoryDeckRequest {
 message TowerUpdateMemoryDeckResponse {
   papicommon.Response commonResponse = 9999;
 }
+message TrailListNotificationResponse {
+  repeated TrailListNotificationResponse.CharacterNoti characterNotis = 1;
+  papicommon.Response commonResponse = 9999;
+  message CharacterNoti {
+    string characterId = 1;
+    string trailId = 2;
+    bool missionNoti = 3;
+    repeated pcommon.Reward featureRewards = 4;
+    bool isFeatureRewardsReceived = 5;
+  }
+}
 message TrailTopRequest {
   string trailId = 1;
 }
@@ -5044,6 +5072,9 @@ message TrailTopResponse {
   repeated pcommon.RewardResult squareRewards = 33;
   bool isFirstView = 34;
   int32 overflowSquareCount = 35;
+  bool isNewSquareView = 36;
+  int32 lastReceivedFeatureRewardSquareNumber = 37;
+  int32 beforeLastReceivedFeatureRewardSquareNumber = 38;
   int64 startTime = 100;
   int64 endTime = 101;
   int64 closeTime = 102;

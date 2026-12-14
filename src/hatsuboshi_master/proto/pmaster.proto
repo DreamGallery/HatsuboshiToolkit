@@ -674,6 +674,7 @@ message ExamSetting {
   int32 examMetamorphoseBeforeParameterDownPermil = 62;
   int32 examMetamorphoseAfterBuffValueReduce = 63;
   int32 examMetamorphoseAfterParameterUpPermil = 64;
+  bool fixMoveCardDeckRandomPositionEnable = 65;
 }
 message ExamSettingList {
   repeated ExamSetting list = 1;
@@ -1198,6 +1199,18 @@ message Item {
     int64 startTime = 6;
     int64 endTime = 7;
   }
+}
+message ItemAutoConversion {
+  string beforeItemId = 1;
+  string name = 2;
+  penum.ResourceType afterResourceType = 3;
+  string afterResourceId = 4;
+  int64 ratePermil = 5;
+  int64 startTime = 50;
+  int32 order = 99;
+}
+message ItemAutoConversionList {
+  repeated ItemAutoConversion list = 1;
 }
 message ItemList {
   repeated Item list = 1;
@@ -2683,6 +2696,7 @@ message ProduceItemEffect {
   penum.ProduceItemEffectType effectType = 2;
   int32 effectTurn = 3;
   int32 effectCount = 4;
+  int32 effectCountPerTurn = 7;
   string produceEffectId = 5;
   string produceExamStatusEnchantId = 6;
 }
@@ -3595,6 +3609,7 @@ message Setting {
   string produceSupportCardEventProduceCardUpgradeConditionSetID = 1058;
   int32 produceLatestHistoryProducerLevelRange = 1059;
   string produceEventModeProduceConditionSetID = 1060;
+  string produceHatsuboshiIdolFestivalEasyModeConditionSetID = 1061;
   int32 gashaPickupStoryCampaignCharacterDearnessLevel = 1101;
   int32 gashaAnimationReversalSsrPermil = 1102;
   int32 gashaAnimationReversalPickUpProduceIdolSsrPermil = 1103;
@@ -3648,6 +3663,7 @@ message Setting {
   string producerRankingBGMAssetID = 2202;
   int32 producerRankingCharacterAnimationLowerLimitRank = 2203;
   string producerRankingTowerLayerHighScoreViewConditionSetID = 2204;
+  int32 producerRankingEndTimeDisplayHour = 2205;
   int32 competitionMaxDeckCount = 2301;
   int32 competitionDeckNameLengthLimit = 2302;
   int32 competitionMaxDailyPlayCount = 2303;
@@ -3667,6 +3683,7 @@ message Setting {
   int32 refineMemoryRecommendProduceCardCoefficientPermil = 2406;
   int32 refineMemoryRecommendProduceItemCoefficientPermil = 2407;
   int32 refineMemoryRecommendDeckBuffCoefficientPermil = 2408;
+  bool trailEventPortalAggregationEnable = 2501;
   string webStoreLinkURL = 3002;
   bool webStoreShopBannerIOSDisplayEnable = 3014;
   string webStoreShopBannerIOSAssetID = 3015;
@@ -3747,6 +3764,7 @@ message Story {
   pcommon.Reward reward = 12;
   string previousStoryId = 13;
   string dearnessStoryTitle = 14;
+  bool rewardHidden = 15;
   int32 order = 99;
 }
 message StoryEvent {
